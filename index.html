@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#242239">
+  <title>MoodFrog — Beyond "I'm Fine"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MoodFrog home">
+      <span class="brand-frog" role="button" tabindex="0" aria-label="Play frog sound" title="Click for a little surprise">🐸</span><span>Mood<span class="brand-accent">Frog</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#wheel" class="nav-link">Mood Wheel</a>
+      <a href="#journal" class="nav-link">My Journal</a>
+      <a href="#translator" class="nav-link">Vibe Translator</a>
+      <a href="#idioms" class="nav-link">Mood Idioms</a>
+      <a href="#dictionary" class="nav-link">My Dictionary</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme" title="Switch theme"><span id="themeIcon">☀</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#home">Home</a><a href="#wheel">Mood Wheel</a><a href="#journal">My Journal</a>
+      <a href="#translator">Vibe Translator</a><a href="#idioms">Mood Idioms</a><a href="#dictionary">My Dictionary</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE MOOD GUIDE</div>
+        <h1>Beyond <em>"I'm Fine"</em>:<br><span class="gradient-text">Express Your Real Mood</span> in English.</h1>
+        <p class="hero-subtitle">An interactive emotional dictionary and 2-minute daily journal to help you describe what you actually feel.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#wheel">Explore Your Mood <span>↗</span></a>
+          <a class="button button-quiet" href="#journal">Start a check-in</a>
+        </div>
+        <div class="hero-note"><span>✦</span> Small words. Big feelings. Zero pressure.</div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✧</div><div class="sparkle sparkle-c">·</div>
+        <div class="hero-frog" id="heroFrog" aria-label="MoodFrog mascot">🐸</div>
+        <div class="speech-bubble" id="frogBubble">Hey there! How are you really?</div>
+        <div class="floating-pill pill-one">a little anxious</div>
+        <div class="floating-pill pill-two">feeling lovely ✿</div>
+        <div class="art-caption">your feelings are welcome here</div>
+      </div>
+      <a class="scroll-cue" href="#wheel"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section-wrap section-block" id="wheel">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / FIND THE RIGHT WORD</div><h2>What’s your <span class="gradient-text">mood</span> today?</h2></div>
+        <p>Start with a big feeling. Then find the shade that fits you best.</p>
+      </div>
+      <div class="wheel-layout">
+        <div class="mood-picker">
+          <div class="picker-top"><span class="tiny-label">CHOOSE A BASE MOOD</span><span class="tiny-label">01 — 06</span></div>
+          <div class="mood-grid" id="moodGrid">
+            <button class="mood-tile selected" data-mood="Happy"><span>☀️</span><b>Happy</b><small>bright & joyful</small></button>
+            <button class="mood-tile" data-mood="Sad"><span>🌧️</span><b>Sad</b><small>low & blue</small></button>
+            <button class="mood-tile" data-mood="Angry"><span>🔥</span><b>Angry</b><small>heated & upset</small></button>
+            <button class="mood-tile" data-mood="Anxious"><span>🫧</span><b>Anxious</b><small>worried & tense</small></button>
+            <button class="mood-tile" data-mood="Tired"><span>🌙</span><b>Tired</b><small>low on energy</small></button>
+            <button class="mood-tile" data-mood="Calm"><span>🍃</span><b>Calm</b><small>quiet & peaceful</small></button>
+          </div>
+          <div class="picker-tip">🐸 <span>There are no wrong feelings. Explore at your own pace.</span></div>
+        </div>
+        <article class="word-card" id="wordCard">
+          <div class="word-card-top"><span class="tiny-label">YOUR WORD SPOTLIGHT</span><span class="word-index" id="wordIndex">01 / 05</span></div>
+          <div class="word-content">
+            <div class="word-frog" id="wordFrog">🐸</div>
+            <div class="word-details">
+              <div class="word-mood" id="wordMood">HAPPY SHADE</div>
+              <h3 id="wordTitle">Elated</h3>
+              <div class="pronunciation-row"><span id="wordPronunciation">/ɪˈleɪ.tɪd/</span><button class="audio-button" id="speakButton" aria-label="Listen to pronunciation">🔊 Listen</button></div>
+            </div>
+          </div>
+          <p class="word-definition" id="wordDefinition">Extremely happy and excited, often because something wonderful has happened.</p>
+          <div class="example-box"><span class="tiny-label">A LITTLE REAL-LIFE EXAMPLE</span><p id="wordExample">“I was elated when I found out I passed my hardest exam.”</p></div>
+          <div class="shade-row" id="shadeRow" aria-label="Choose a word shade"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="journal-section" id="journal">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">02 / TWO MINUTES FOR YOU</div><h2>Your tiny <span class="gradient-text">mood journal</span></h2></div>
+          <p>No long diary entries. Just one honest moment, in English.</p>
+        </div>
+        <div class="journal-layout">
+          <form class="journal-form" id="journalForm">
+            <label class="field-label" for="journalMood">01. Today I feel...</label>
+            <select id="journalMood" required>
+              <option value="Elated">Elated</option><option value="Bittersweet">Bittersweet</option>
+              <option value="Drained">Drained</option><option value="Overwhelmed">Overwhelmed</option>
+              <option value="On edge">On edge</option><option value="Content">Content</option>
+              <option value="Gloomy">Gloomy</option><option value="Hopeful">Hopeful</option>
+              <option value="Sluggish">Sluggish</option><option value="Peaceful">Peaceful</option>
+              <option value="Restless">Restless</option><option value="Grateful">Grateful</option>
+            </select>
+            <span class="field-label">02. Because of...</span>
+            <div class="tag-list" id="reasonTags">
+              <button type="button" class="reason-tag">📚 studies</button><button type="button" class="reason-tag">😴 lack of sleep</button>
+              <button type="button" class="reason-tag">🌤️ good weather</button><button type="button" class="reason-tag">💬 a long conversation</button>
+              <button type="button" class="reason-tag">🎧 music</button>
+            </div>
+            <div class="custom-reason-row">
+              <input id="customReason" type="text" maxlength="60" placeholder="Add your own reason..." aria-label="Your own reason">
+              <button type="button" class="add-reason-button" id="addReason">＋ Add your own</button>
+            </div>
+            <label class="field-label" for="journalDetail">03. One small detail about today...</label>
+            <textarea id="journalDetail" maxlength="180" rows="3" placeholder="For example: I finally finished my project, and I feel lighter."></textarea>
+            <div class="form-footer"><span class="char-count" id="charCount">0 / 180</span><button class="button button-primary" type="submit">Generate My Mood Card <span>✦</span></button></div>
+          </form>
+          <div class="journal-preview-wrap">
+            <div class="preview-label">YOUR LITTLE MOMENT</div>
+            <article class="mood-memory-card" id="moodMemoryCard">
+              <div class="memory-top"><span>MOODFROG JOURNAL</span><span id="memoryDate"></span></div>
+              <div class="memory-frog" id="memoryFrog">🐸</div>
+              <div class="memory-caption">TODAY, I FEEL</div>
+              <h3 id="memoryMood">Elated</h3>
+              <p id="memoryReason">because of a little moment</p>
+              <blockquote id="memoryDetail">“Your words go here...”</blockquote>
+              <div class="memory-footer">a feeling worth naming <span>✿</span></div>
+            </article>
+            <div class="preview-actions"><button type="button" class="text-button" id="saveEntry">＋ Save to my history</button><button type="button" class="text-button" id="downloadCard">↓ Download card</button></div>
+            <p class="privacy-note">Your journal stays in this browser on this device.</p>
+          </div>
+        </div>
+        <div class="history-panel">
+          <div class="history-heading"><h3>Your mood shelf</h3><span class="tiny-label" id="historyCount">0 SAVED MOMENTS</span></div>
+          <div class="calendar-toolbar"><button type="button" id="prevMonth" aria-label="Previous month">←</button><strong id="calendarMonth"></strong><button type="button" id="nextMonth" aria-label="Next month">→</button></div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="Journal calendar"></div>
+          <div class="history-day-heading" id="historyDayHeading">Select a date to see your entries</div>
+          <div id="historyList" class="history-list"><p class="empty-history">Your saved mood cards will find a home here. 🌱</p></div>
+          <div class="history-editor" id="historyEditor" hidden>
+            <h4>Edit this moment</h4>
+            <label class="field-label" for="editMood">Mood</label><input id="editMood" type="text" maxlength="50">
+            <label class="field-label" for="editReasons">Reasons (separate with commas)</label><input id="editReasons" type="text" maxlength="180">
+            <label class="field-label" for="editDetail">A small detail</label><textarea id="editDetail" rows="3" maxlength="180"></textarea>
+            <div class="editor-actions"><button type="button" class="button button-primary" id="saveEdit">Save changes</button><button type="button" class="button button-quiet" id="cancelEdit">Cancel</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="translator">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / SAY IT WITH MORE COLOUR</div><h2>Give your words a <span class="gradient-text">vibe upgrade</span></h2></div>
+        <p>Tap a card to turn everyday English into something more expressive.</p>
+      </div>
+      <div class="translator-grid" id="translatorGrid">
+        <button class="flip-card" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-front"><small>THE USUAL WAY</small><strong>“I'm very tired.”</strong><span class="flip-hint">tap to upgrade ↗</span></span><span class="flip-back"><small>TRY A MORE PRECISE VIBE</small><strong>“I'm emotionally drained.”</strong><span>“I'm running on empty.”</span><span>“I'm feeling sluggish.”</span><span class="flip-hint">tap to flip back ↶</span></span></span></button>
+        <button class="flip-card" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-front"><small>THE USUAL WAY</small><strong>“I'm sad about the past.”</strong><span class="flip-hint">tap to upgrade ↗</span></span><span class="flip-back"><small>TRY A MORE PRECISE VIBE</small><strong>“I feel bittersweet.”</strong><span>“I'm feeling nostalgic.”</span><span>“I feel a little melancholy.”</span><span class="flip-hint">tap to flip back ↶</span></span></span></button>
+        <button class="flip-card" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-front"><small>THE USUAL WAY</small><strong>“I'm stressed.”</strong><span class="flip-hint">tap to upgrade ↗</span></span><span class="flip-back"><small>TRY A MORE PRECISE VIBE</small><strong>“I'm on edge.”</strong><span>“I feel overwhelmed.”</span><span>“I'm under a lot of pressure.”</span><span class="flip-hint">tap to flip back ↶</span></span></span></button>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block dictionary-section" id="dictionary">
+      <div class="section-heading">
+        <div><div class="eyebrow">05 / COLLECT YOUR WORDS</div><h2>Your emotional <span class="gradient-text">dictionary</span></h2></div>
+        <p>Save new words you discover, with meanings and examples you want to remember.</p>
+      </div>
+      <form class="dictionary-form" id="dictionaryForm">
+        <label class="field-label" for="dictionaryWord">New word or expression</label><input id="dictionaryWord" type="text" maxlength="60" placeholder="e.g. wistful" required>
+        <label class="field-label" for="dictionaryMeaning">Meaning</label><textarea id="dictionaryMeaning" rows="2" maxlength="240" placeholder="What does it mean?" required></textarea>
+        <label class="field-label" for="dictionaryExample">Example (optional)</label><input id="dictionaryExample" type="text" maxlength="180" placeholder="Write a sentence with this word">
+        <button class="button button-primary" type="submit">＋ Add to my dictionary</button>
+      </form>
+      <div class="dictionary-list" id="dictionaryList"><p class="empty-history">Your collected words will appear here. 🌱</p></div>
+    </section>
+
+    <section class="idioms-section" id="idioms">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">04 / LITTLE ENGLISH TREASURES</div><h2>Mood & mind <span class="gradient-text">idioms</span></h2></div>
+          <p>Everyday expressions that make your English sound more natural.</p>
+        </div>
+        <div class="idiom-grid">
+          <article class="idiom-card"><span class="idiom-icon">☁️</span><div><h3>On cloud nine</h3><p>Extremely happy or excited.</p><small>“She was on cloud nine after the concert.”</small></div></article>
+          <article class="idiom-card"><span class="idiom-icon">🌦️</span><div><h3>Under the weather</h3><p>Feeling slightly ill or unwell.</p><small>“I'm a bit under the weather today.”</small></div></article>
+          <article class="idiom-card"><span class="idiom-icon">🍽️</span><div><h3>A lot on my plate</h3><p>Having many things to deal with.</p><small>“I have a lot on my plate this week.”</small></div></article>
+          <article class="idiom-card"><span class="idiom-icon">🔋</span><div><h3>Recharge my batteries</h3><p>Rest and get your energy back.</p><small>“I need a quiet weekend to recharge.”</small></div></article>
+          <article class="idiom-card"><span class="idiom-icon">🦋</span><div><h3>Butterflies in my stomach</h3><p>A nervous or excited feeling.</p><small>“I get butterflies before presentations.”</small></div></article>
+          <article class="idiom-card"><span class="idiom-icon">🌱</span><div><h3>Get back on my feet</h3><p>Recover after a difficult time.</p><small>“A good night's sleep helped me get back on my feet.”</small></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-frog">🐸</span><span>Mood<span class="brand-accent">Frog</span></span></a><p>Learning a language is finding the right words to say how it feels to be you.</p><span class="footer-copy">MADE WITH A LITTLE FROG ENERGY · 2026</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
